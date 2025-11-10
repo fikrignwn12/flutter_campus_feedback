@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'home_page.dart';
 
+// ✅ Global Dark Mode State
+ValueNotifier<bool> isDarkMode = ValueNotifier(false);
+
 void main() {
   runApp(const CampusFeedbackApp());
 }
@@ -10,20 +13,29 @@ class CampusFeedbackApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Campus Feedback',
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        colorSchemeSeed: Colors.indigo,
-        scaffoldBackgroundColor: const Color(0xFFF6F6F9),
-        appBarTheme: const AppBarTheme(
-          centerTitle: true,
-          backgroundColor: Colors.indigo,
-          foregroundColor: Colors.white,
-        ),
-      ),
-      home: const HomePage(),
+    return ValueListenableBuilder(
+      valueListenable: isDarkMode,
+      builder: (context, dark, _) {
+        return AnimatedTheme(
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeInOut,
+          data: dark
+              ? ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.dark,
+            colorSchemeSeed: Colors.deepPurple,
+          )
+              : ThemeData(
+            useMaterial3: true,
+            brightness: Brightness.light,
+            colorSchemeSeed: Colors.indigo,
+          ),
+          child: MaterialApp(
+            debugShowCheckedModeBanner: false,
+            home: const HomePage(),
+          ),
+        );
+      },
     );
   }
 }
